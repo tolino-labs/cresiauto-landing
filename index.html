@@ -997,10 +997,10 @@
             document.getElementById('phone-display').textContent = CONFIG.contact.phoneDisplay;
             document.getElementById('email-display').textContent = CONFIG.contact.email;
 
-            // Horarios
-            document.getElementById('weekday-morning').textContent = CONFIG.schedule.weekdays.morning;
-            document.getElementById('weekday-afternoon').textContent = CONFIG.schedule.weekdays.afternoon;
-            document.getElementById('friday-hours').textContent = CONFIG.schedule.friday.hours;
+            // Horarios (horario normal; el de verano no se muestra en la cabecera)
+            document.getElementById('weekday-morning').textContent = CONFIG.schedule.normal.weekdays.morning;
+            document.getElementById('weekday-afternoon').textContent = CONFIG.schedule.normal.weekdays.afternoon;
+            document.getElementById('friday-hours').textContent = CONFIG.schedule.normal.friday.hours;
 
             // Hero
             document.getElementById('hero-title').textContent = CONFIG.business.slogan;
@@ -1031,14 +1031,16 @@
             });
 
             // Actualizar enlaces de teléfono
+            // (solo se reemplaza el texto de los enlaces sin elementos dentro, para no borrar iconos)
             const phoneLinks = document.querySelectorAll('a[href^="tel:"]');
             phoneLinks.forEach(link => {
+                const plainText = link.children.length === 0;
                 if (link.href.includes('968514340')) {
                     link.href = getPhoneUrl(CONFIG.contact.phone);
-                    link.textContent = CONFIG.contact.phoneDisplay;
+                    if (plainText) link.textContent = CONFIG.contact.phoneDisplay;
                 } else if (link.href.includes('678697668')) {
                     link.href = getPhoneUrl(CONFIG.contact.mobile);
-                    link.textContent = CONFIG.contact.mobileDisplay;
+                    if (plainText) link.textContent = CONFIG.contact.mobileDisplay;
                 }
             });
 
@@ -1046,7 +1048,7 @@
             const emailLinks = document.querySelectorAll('a[href^="mailto:"]');
             emailLinks.forEach(link => {
                 link.href = getEmailUrl(CONFIG.contact.email);
-                if (link.textContent.includes('@')) {
+                if (link.children.length === 0 && link.textContent.includes('@')) {
                     link.textContent = CONFIG.contact.email;
                 }
             });

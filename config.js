@@ -5,9 +5,9 @@ const CONFIG = {
     name: "Cresiauto",
     tagline: "Smart Mobility Solutions",
     description: "Cresiauto: mantenimiento, mecánica, electricidad, chapa y pintura, neumáticos y restauración de clásicos en Cartagena. Calidad, transparencia y garantía.",
-    slogan: "Taller de confianza en Cartagena: rápido, claro y con garantía",
-    subtitle: "Mantenimiento, mecánica, cajas automáticas, chapa y pintura, electricidad y neumáticos. Presupuesto sin sorpresas y entrega a tiempo.",
-    experience: "20+ años de experiencia"
+    slogan: "Taller Multimarca en Cartagena",
+    subtitle: "Sin sorpresas, sin costes ocultos. Trabajamos todas las marcas.",
+    experience: "20+ años"
   },
 
   // Contacto
@@ -66,9 +66,9 @@ const CONFIG = {
   // Promociones
   promotions: {
     welcome: {
-      title: "👋 ¡Bienvenido a Cresiauto!",
-      description: "Tu taller de confianza en Cartagena. Más de 20 años cuidando tu vehículo con calidad, transparencia y garantía.",
-      whatsappText: "Hola%20Cresiauto,%20quiero%20pedir%20cita"
+      title: "🎉 ¡Oferta especial para nuevos clientes!",
+      description: "10% de descuento en mano de obra en tu primera visita. ¡Ahorra dinero desde el primer día!",
+      whatsappText: "Quiero%20aprovechar%20la%20promo%20de%20bienvenida"
     }
   },
 
@@ -77,7 +77,7 @@ const CONFIG = {
     appointment: "Hola%20Cresiauto,%20quiero%20pedir%20cita",
     quote: "Hola%20Cresiauto,%20quisiera%20presupuesto%20para...",
     review: "Hola%20Cresiauto,%20quiero%20dejar%20mi%20opinión",
-    welcome: "Hola%20Cresiauto,%20quiero%20pedir%20cita"
+    welcome: "Quiero%20aprovechar%20la%20promo%20de%20bienvenida"
   },
 
   // Servicios
@@ -241,8 +241,8 @@ const CONFIG = {
 
   // Textos adicionales
   texts: {
-    insuranceWork: "Trabajamos con aseguradoras",
-    quoteTime: "Presupuesto en 48h",
+    insuranceWork: "Con aseguradoras",
+    quoteTime: "Presupuesto 48h",
     quoteDescription: "Cada reparación es diferente. Los precios varían según marca, modelo, referencia de recambio y estado del vehículo. Te enviamos un presupuesto detallado y sin compromiso en menos de 24h.",
     quoteFeatures: [
       "Incluye detalle de piezas, mano de obra y plazos estimados.",
