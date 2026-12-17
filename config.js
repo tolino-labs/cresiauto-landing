@@ -33,15 +33,15 @@ const CONFIG = {
     // Horario normal (resto del año)
     normal: {
       weekdays: {
-        morning: "8:00-13:00",
-        afternoon: "15:00-18:00",
-        display: "Lun-Jue: 8:00-13:00 • 15:00-18:00"
+        morning: "9:00-13:00",
+        afternoon: "16:00-18:30",
+        display: "Lun-Jue: 9:00-13:00 • 16:00-18:30"
       },
       friday: {
-        hours: "8:00-15:00",
-        display: "Vie: 8:00-15:00"
+        hours: "8:30-14:30",
+        display: "Vie: 8:30-14:30"
       },
-      full: "Lunes a jueves: 8:00-13:00 y 15:00-18:00. Viernes: 8:00-15:00. Sábados y domingos cerrado."
+      full: "Lunes a jueves: 9:00-13:00 y 16:00-18:30. Viernes: 8:30-14:30. Sábados y domingos cerrado."
     },
     // Horario de verano (julio y agosto)
     summer: {
@@ -219,7 +219,7 @@ const CONFIG = {
     },
     {
       question: "¿Qué horario tenéis?",
-      answer: "Horario normal: Lunes a jueves de 8:00-13:00 y 15:00-18:00. Viernes de 8:00-15:00. Horario de verano (julio y agosto): Lunes a viernes de 8:00-15:00. Sábados y domingos cerrado."
+      answer: "Horario normal: Lunes a jueves de 9:00-13:00 y 16:00-18:30. Viernes de 8:30-14:30. Horario de verano (julio y agosto): Lunes a viernes de 8:00-15:00. Sábados y domingos cerrado."
     }
   ],
 
@@ -300,6 +300,6 @@ function getScheduleWhatsAppText() {
   if (isSummer) {
     return "Horario%20de%20verano%20(julio-agosto):%20Lunes%20a%20viernes%20de%208:00%20a%2015:00";
   } else {
-    return "Horario%20normal:%20Lunes%20a%20jueves%20de%208:00-13:00%20y%2015:00-18:00.%20Viernes%20de%208:00-15:00";
+    return "Horario%20normal:%20Lunes%20a%20jueves%20de%209:00-13:00%20y%2016:00-18:30.%20Viernes%20de%208:30-14:30";
   }
 }

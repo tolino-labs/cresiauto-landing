@@ -113,22 +113,22 @@
         "dayOfWeek": [
           "Monday","Tuesday","Wednesday","Thursday"
         ],
-        "opens": "08:00",
+        "opens": "09:00",
         "closes": "13:00"
       },{
         "@type": "OpeningHoursSpecification",
         "dayOfWeek": [
           "Monday","Tuesday","Wednesday","Thursday"
         ],
-        "opens": "15:00",
-        "closes": "18:00"
+        "opens": "16:00",
+        "closes": "18:30"
       },{
         "@type": "OpeningHoursSpecification",
         "dayOfWeek": [
           "Friday"
         ],
-        "opens": "08:00",
-        "closes": "15:00"
+        "opens": "08:30",
+        "closes": "14:30"
       }],
       "sameAs": [
         "https://www.google.com/maps/place/Cresiauto/@37.6235901,-0.9596306,17z"
@@ -255,7 +255,7 @@
         "name": "¿Qué horario tenéis?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Lunes a jueves: 8:00-13:00 y 15:00-18:00. Viernes: 8:00-15:00. Sábados y domingos cerrado."
+          "text": "Lunes a jueves: 9:00-13:00 y 16:00-18:30. Viernes: 8:30-14:30. Sábados y domingos cerrado."
         }
       }]
     }
@@ -356,12 +356,12 @@
                         <span class="material-icons text-sm" id="schedule-icon">schedule</span>
                         <div class="flex items-center gap-2">
                             <span class="text-brand-200">Lun-Jue:</span>
-                            <span class="text-white font-medium" id="weekday-morning">8:00-13:00</span>
+                            <span class="text-white font-medium" id="weekday-morning">9:00-13:00</span>
                             <span class="text-gray-400">•</span>
-                            <span class="text-white font-medium" id="weekday-afternoon">15:00-18:00</span>
+                            <span class="text-white font-medium" id="weekday-afternoon">16:00-18:30</span>
                             <span class="text-gray-400 mx-1">|</span>
                             <span class="text-brand-200">Vie:</span>
-                            <span class="text-white font-medium" id="friday-hours">8:00-15:00</span>
+                            <span class="text-white font-medium" id="friday-hours">8:30-14:30</span>
                             <span class="text-gray-400 mx-1">|</span>
                             <span class="font-semibold" id="status-text">ABIERTO</span>
                         </div>
@@ -791,7 +791,7 @@
                             horario tenéis?
                             <span class="ml-4 text-gray-400 group-open:rotate-180 transition">▾</span>
                         </summary>
-                        <p class="mt-2 text-gray-600">Lunes a jueves: 8:00-13:00 y 15:00-18:00. Viernes: 8:00-15:00.
+                        <p class="mt-2 text-gray-600">Lunes a jueves: 9:00-13:00 y 16:00-18:30. Viernes: 8:30-14:30.
                             Sábados
                             y domingos cerrado.</p>
                     </details>
@@ -947,18 +947,18 @@
                                     <span class="text-gray-500">Lun–Jue:</span>
                                     <span
                                         class="inline-flex items-center gap-1 px-2 py-1 bg-green-100 text-green-800 rounded text-xs">
-                                        <span class="material-icons text-xs">wb_sunny</span>8:00–13:00
+                                        <span class="material-icons text-xs">wb_sunny</span>9:00–13:00
                                     </span>
                                     <span
                                         class="inline-flex items-center gap-1 px-2 py-1 bg-orange-100 text-orange-800 rounded text-xs">
-                                        <span class="material-icons text-xs">wb_twilight</span>15:00–18:00
+                                        <span class="material-icons text-xs">wb_twilight</span>16:00–18:30
                                     </span>
                                 </div>
                                 <div class="flex items-center gap-2">
                                     <span class="text-gray-500">Vie:</span>
                                     <span
                                         class="inline-flex items-center gap-1 px-2 py-1 bg-blue-100 text-blue-800 rounded text-xs">
-                                        <span class="material-icons text-xs">schedule</span>8:00–15:00
+                                        <span class="material-icons text-xs">schedule</span>8:30–14:30
                                     </span>
                                 </div>
                             </div>
@@ -1074,21 +1074,21 @@
             const minute = now.getMinutes();
             const currentTime = hour * 60 + minute; // Tiempo en minutos desde medianoche
 
-            // Lunes a Jueves (1-4): 8:00-13:00 y 15:00-18:00
+            // Lunes a Jueves (1-4): 9:00-13:00 y 16:00-18:30
             if (day >= 1 && day <= 4) {
-                const morningStart = 8 * 60; // 8:00
+                const morningStart = 9 * 60; // 9:00
                 const morningEnd = 13 * 60; // 13:00
-                const afternoonStart = 15 * 60; // 15:00
-                const afternoonEnd = 18 * 60; // 18:00
+                const afternoonStart = 16 * 60; // 16:00
+                const afternoonEnd = 18 * 60 + 30; // 18:30
 
                 return (currentTime >= morningStart && currentTime <= morningEnd) ||
                     (currentTime >= afternoonStart && currentTime <= afternoonEnd);
             }
 
-            // Viernes (5): 8:00-15:00
+            // Viernes (5): 8:30-14:30
             if (day === 5) {
-                const start = 8 * 60; // 8:00
-                const end = 15 * 60; // 15:00
+                const start = 8 * 60 + 30; // 8:30
+                const end = 14 * 60 + 30; // 14:30
                 return currentTime >= start && currentTime <= end;
             }
 
